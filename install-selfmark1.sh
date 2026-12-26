@@ -119,7 +119,11 @@ After=network.target
 
 [Service]
 Type=simple
+User=root
 ExecStart=${VENV_DIR}/bin/python ${INSTALL_DIR}/app.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
 WorkingDirectory=${INSTALL_DIR}
 Restart=on-failure
 RestartSec=3
